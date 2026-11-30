@@ -52,8 +52,9 @@ User exemption trigger phrase: 「豁免」 (must keep this Chinese token).
 ## Gate tests (necessary but not sufficient)
 
 ```bash
+# 在 sparklore-forge 仓根
 go test ./internal/depscheck/ -run TestUsecaseCodeDoesNotGrow -count=1
-cd sparklore-clients && go test ./internal/server/ -run TestUsecaseCodeDoesNotGrow -count=1
+cd ../sparklore-clients && go test ./internal/server/ -run TestUsecaseCodeDoesNotGrow -count=1
 ```
 
 These scan filenames / route prefixes only — **not file contents**. Content review still uses the two questions above.

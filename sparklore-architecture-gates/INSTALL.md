@@ -47,9 +47,9 @@
 | 工具 | 机制 | 项目内路径 |
 |---|---|---|
 | **Cursor** | `.cursor/rules/*.mdc` + `alwaysApply` | `<project>/.cursor/{rules,skills}` |
-| **Claude Code** | 项目 rules + skills | `<project>/.claude/{rules,skills}` |
+| **Claude Code / Desktop 的 Code 会话** | 项目 rules + skills；有 `CLAUDE.md` 时读它，否则读 `AGENTS.md` | `<project>/.claude/{rules,skills}` |
 | **Codex / 读 AGENTS.md** | 入口文档 | 宿主仓 `AGENTS.md` §3/§5 |
-| **Gemini / Antigravity** | 当前上游仍偏全局 `~/.gemini` | **未**再写 home；项目内路径待定（勿假装已装） |
+| **Antigravity** | `.agents/rules/*.md` 必须带 `trigger:`；技能在 `.agents/skills/` | `<project>/.agents/{rules,skills}`。不写 `~/.gemini` |
 | **其他（Windsurf / Continue / …）** | 项目 rules 或 system prompt | 拷 `rules/*.md` 或指向本 skill |
 
 `cursor-skills` 目标会同时写入 `.cursor/skills` **与** `.claude/skills`，避免 Claude 用户打开同仓时缺 skill。

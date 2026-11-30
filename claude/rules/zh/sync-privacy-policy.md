@@ -31,3 +31,7 @@
 ## 规则 4 — `orbthread/*` 单一真相持久化
 
 法球 Agent 对话线程（`orbthread/<scope>`）单一归属 `ud_sync`（经 `KindBridge` + 领域无关 `orbThreadMergeResolver`），从 `ud_local` 做一次性无损迁移，并严格服从 `agent_chat`、`excluded_bundles` 与 `ZeroPersist`（`VolatileOverlay`）。严禁永久双写 `ud_sync` 与 `ud_local`。
+
+## 规则 5 — 自动同步模式下的静默自动收敛
+
+当 `auto_sync_enabled` 为 `true`（`Engine.AutoResolve`）时，一切同步分歧（`mergeV0`、`mergeNormal`、`mergeStale`、平台种子来源与用户编辑/删除的冲突、多设备并发的 JSON/键控数组编辑、`delete_vs_edit`，以及热冲突 / `FirstConfirm` 状态）必须在 `ud/sync` 内自动且安静地收敛，不得把同步挡在 `/sync/conflicts` 或 `FIRST_SYNC_CONFIRM` 上；同时归档同步前导出（`pre-sync-*.json`）与被取代的本机值（`ud_meta` 的 `snapshot/…` → `/sync/history`）。严禁按单条记录 ID 打补丁式合并。
