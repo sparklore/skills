@@ -44,6 +44,8 @@ DESC = {
     "graphify": "graphify knowledge graph context",
     "legacy-align": "When aligning to legacy, preserve cache-key semantics; document behavior diffs",
     "no-fake-data": "No invented business data; empty is valid; shapes match real samples",
+    "orb-unified-interface": "Orb is the unified multi-form/XR-ready interface; keep voice/interaction controls inside Orb via progressive disclosure (zero idle sliders); keep tuning thresholds data-driven (voice-timing-config + synced prefs.voice)",
+    "no-invented-rationale": "Reasons only from core requirements / code read (file:line) / commands run; no back-filled rationale; say 修不了 instead of inventing a conclusion; options must state grounded cost",
     "session-plan": "Charter first; verifiable slices; sign-off with C=是; one wave per chat; filled handoff block",
     "sync-privacy-policy": "Data-driven UserSyncPolicy; Two-Layer Privacy Gate (PolicyFilter + VolatileOverlay ZeroPersist); CME/KG exclusion; fail-closed outbound PII redaction; single-source orbthread/*",
     "system-settings-cloud-sync": "All system/Admin settings must cloud-sync via Forge PG SSoT (/v1/me/admin/*); closed machine-local exemption list; honest forge_synced status; strict secret hygiene & deploy parity",
