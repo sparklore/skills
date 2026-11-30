@@ -1,18 +1,18 @@
 # sparklore/skills
 
-远程仓库 [`github.com/sparklore/skills`](https://github.com/sparklore/skills) 的本地备份检出（forge 里通常是子模块）。**改完推远程后，必须再装到所有活镜像，保持一致——不要只改本目录当已生效。**
+远程仓库 [`github.com/sparklore/skills`](https://github.com/sparklore/skills) 的检出，与 `sparklore-forge`、`sparklore-clients` 并列（`<parent>/skills`），不是任何一个仓的子目录。**改完推远程后，手动拷进两个仓各自的活镜像。不要只改本目录当已生效，不要跑 `install-local.sh`，不要写用户全局 `~`。**
 
 ## 真相与镜像（必须统一）
 
 | 角色 | 路径 |
 |---|---|
 | **远程备份 / 编辑入口（SSoT）** | 本目录 `skills/`（推到 `sparklore/skills`） |
-| **活镜像（Agent 实际读）** | `~/.claude/skills` · `~/.cursor/skills` · `<forge>/.cursor/skills` · `<forge>/.claude/skills` · `<forge>/.agents/skills` |
+| **活镜像（Agent 实际读）** | `<project>/.cursor/{rules,skills}` · `<project>/.claude/{rules,skills}` · `<project>/.agents/{rules,skills}` |
 
-**统一策略：** 凡是有 `skills` 的目录，同一 skill 树（`SKILL.md` + `evals/` + `scripts/` + 附属文件）内容应一致。  
-手改任一活镜像会被下次安装覆盖。多处不一致 = 双轨，禁止。
+**统一策略：** 同一仓库里三处技能树应一致。forge 和 clients 各自有一份，不共用一份镜像。
+**禁止**写入 `~/.claude` / `~/.cursor` / `~/.gemini`。要改技能先改本仓，再手动拷进两个仓。
 
-**Agent 改 skill 时：** 改完一处后，必须向用户确认是否同步其余镜像；**默认 = 要同步全部**（跑 `./install-local.sh`）。用户说「只改这一处」才跳过。
+**Agent 改 skill 时：** 改完 SSoT 后，把同一份拷进 forge 和 clients 的三处 `skills/`。
 
 ## 目录
 
@@ -52,13 +52,13 @@ vendor/<包>/
   skills/<name>/        # 每个 skill 一个目录，内含 SKILL.md
 ```
 
-一份真相，两种安装产物（跑 `./install-local.sh`，或直接 `./install-vendor-skills.sh`）：
+一份真相，拷进各仓三处活镜像（不跑安装脚本）：
 
 | 工具 | 目标 | 形态 |
 |---|---|---|
 | Claude Code | `~/.claude/skills/` · `<forge>/.claude/skills/` | 打散（一 skill 一目录） |
 | Cursor | `~/.cursor/skills/` · `<forge>/.cursor/skills/` | 打散 |
-| Antigravity（工作区） | `<forge>/.agents/skills/` | 打散 |
+| Antigravity（工作区） | `<project>/.agents/rules/*.md` · `<project>/.agents/skills/` | 规则要带 `trigger:`；技能打散 |
 | Antigravity（全局） | `~/.gemini/config/plugins/<包>/` | **整包**，保住 `plugin.json` 的 `suggestedPrompts` 与 logo |
 | Antigravity（全局，单 skill 来源） | `~/.gemini/config/skills/` | 打散 |
 
@@ -68,7 +68,7 @@ Antigravity 同时发现 `config/skills/` 和 `config/plugins/*/skills/`，同�
 
 目标父目录不存在就跳过并打印（没装 Antigravity 的机器不会凭空造 `~/.gemini`），装好后重跑一次即可。`~/.agents/skills/` 归另一个 skill 管理器（`.skill-lock.json`）管，脚本不碰。
 
-打散产物是生成物：手改会被下次安装覆盖，要改请改 `vendor/` 下的源。
+活镜像是拷出来的：要改请改 `vendor/` 下的源，再手动拷。直接改活镜像，下次拷会盖掉。
 
 **路径本地化（组员零配置的关键）**：上游 `blender-modeling` 的文档把 `SKILL_DIR` 默认写成
 `$HOME/.agents/skills/blender-modeling`——那是上游自己的安装约定，本仓不往那里装，所以默认值必然落空。
@@ -82,7 +82,7 @@ Antigravity 同时发现 `config/skills/` 和 `config/plugins/*/skills/`，同�
 注意别据此以为整条安装链不要 `python3`：入口 `install-local.sh` 第一步的 `sync-tool-rules.sh:16`
 是 `exec python3`，生成规则包必须有它。所以这里换 perl 只是少了一处依赖，不是清零。
 
-**新成员**：`git submodule update --init --recursive && ./skills/install-local.sh`，没有第二步。详见 forge [`README.md`](../README.md) §新成员。
+**新成员**：把本仓检出到 forge 和 clients 旁边。规则和技能从这里手动拷进各仓的 `.cursor`、`.claude`、`.agents`。没有安装脚本这一步。
 
 ### 已装来源（6 个，23 个 skill）
 
@@ -133,26 +133,14 @@ node ~/.claude/skills/blender-modeling/scripts/blender-rt.mjs viewport doctor
 
 ### 升级方式
 
-`img2threejs` 原带的 `.git` 已剥除（子模块内不能套 git 仓），所以没有 `git pull` 升级路径。升级 = 重新取上游整包，覆盖 `vendor/<包>/`，再跑 `./install-local.sh`。
+`img2threejs` 原带的 `.git` 已剥除，所以没有 `git pull` 升级路径。升级 = 重新取上游整包，覆盖 `vendor/<包>/`，再手动拷进两个仓的三处 `skills/`。
 
 ## 改完怎么同步
 
-**优先：** 本地控制台 →「Agent 工具」→「安装 Agent 规则与 Skills」。
+两个仓各拷一份。clients 的规则集合不含 `db-change`。
 
-终端：
-
-```bash
-# 在 skills/ 下：规则 + skills 树 → 全部活镜像
-./install-local.sh
-
-# 或分步
-./sync-tool-rules.sh --install-local
-cd sparklore-architecture-gates && ./sync-adapters.sh --install-local
-```
-
-改规则正文：
-
-1. **四闸** → `sparklore-architecture-gates/rules/*.md`
-2. **其它共享规则** → `claude/rules/*.md`（纯 Markdown，无 Cursor frontmatter）
-3. **graphify** → `overlays/graphify.md`
-4. 跑 `./sync-tool-rules.sh`（生成 `cursor/rules`），再 `./install-local.sh`，最后提交并推远程。
+1. **四闸**改 `sparklore-architecture-gates/rules/*.md`，其它共享规则改 `claude/rules/*.md`（纯 Markdown，无 Cursor frontmatter）。`graphify` 只在 `overlays/graphify.md`，只进 Cursor。
+2. 英文正文拷到 `<仓>/.claude/rules/`。Cursor 用 `cursor/rules/*.mdc`（要重新生成时才跑 `./sync-tool-rules.sh`，不跑 `--install-local`）。
+3. Antigravity 用同一正文，文件放在 `<仓>/.agents/rules/`，开头必须是 `trigger: always_on`。缺这个字段会被静默丢掉。
+4. 技能目录原样拷进 `<仓>/.cursor/skills/`、`.claude/skills/`、`.agents/skills/`。中文 `zh/` 不进活镜像。
+5. 提交并推 `skills` 远程，以及两个仓里刚拷进去的活镜像。

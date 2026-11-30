@@ -45,8 +45,9 @@
 ## 门禁（必要但不充分）
 
 ```bash
+# 在 sparklore-forge 仓根
 go test ./internal/depscheck/ -run TestUsecaseCodeDoesNotGrow -count=1
-cd sparklore-clients && go test ./internal/server/ -run TestUsecaseCodeDoesNotGrow -count=1
+cd ../sparklore-clients && go test ./internal/server/ -run TestUsecaseCodeDoesNotGrow -count=1
 ```
 
 只扫文件名 / 路由前缀，**不看文件内容**。内容审查仍按上面两问。
