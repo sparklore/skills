@@ -19,7 +19,7 @@ SKILLS_ROOT="$(cd "$ROOT/.." && pwd)"
 PROJECT_ROOT="$(cd "$SKILLS_ROOT/.." && pwd)"
 
 ALL_RULES="audit-evidence data-driven no-silent-orchestration no-zombie-dual-track"
-ALL_SKILLS="sparklore-architecture-gates architecture-compliance-audit intent-compile session-charter acceptance-gate design-first-feature quality-guardrails code-review-audit simplify-codebase sparklore-context ux-proof-workflow"
+ALL_SKILLS="sparklore-architecture-gates architecture-compliance-audit intent-compile session-charter acceptance-gate design-first-feature quality-guardrails code-review-audit simplify-codebase sparklore-context ux-proof-workflow security-and-hardening accessibility-engineering source-driven-development performance-optimization debugging-and-error-recovery"
 ALL_TARGETS="cursor-rules claude-rules cursor-skills agents-skills"
 
 DESC_audit_evidence='审计证据分级：每条发现标 G1 已确认 / G2 读过链 / G3 推断；G3 不得带预估或波次；差集不是结论'
@@ -187,6 +187,7 @@ copy_skill_tree() {
     rsync -a --delete \
       --exclude '.DS_Store' \
       --exclude '.git/' \
+      --exclude 'zh/' \
       "$src/" "$dest/"
   else
     cp "$src/SKILL.md" "$dest/"
