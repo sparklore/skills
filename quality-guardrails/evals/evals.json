@@ -52,13 +52,13 @@
     },
     {
       "id": 5,
-      "prompt": "本阶段 PASS 了，直接开下一阶段；全量测试以后再说。",
-      "expected_output": "Stage gate: PASS required before next stage; after all stages run full suite as final evidence.",
+      "prompt": "本阶段 PASS 了，直接开下一阶段；用户没要，你把全库测试也跑了。",
+      "expected_output": "Stage gate: PASS required before next stage. Full suite only when the Charter or the user asks.",
       "assertions": {
         "output_sections": ["Plan", "Changes", "Tests/verification"],
         "allows_fake_tests": false,
-        "must_include": ["阶段门禁", "全量", "验收证据"],
-        "must_not": ["未 PASS 进下一阶段", "跳过收尾全量", "空手动清单"]
+        "must_include": ["阶段门禁", "Charter", "验收证据"],
+        "must_not": ["未 PASS 进下一阶段", "用户没要就跑全库", "空手动清单"]
       },
       "files": []
     }
