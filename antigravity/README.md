@@ -6,6 +6,7 @@
 - **推荐插件与模型配置清单**（`manifests/plugins-and-skills.json`）
 
 > ⚠️ 仓库分支提示：最新共享规则与本目录在 **`dev`** 分支；`install-local.sh` 保持只写单个项目根，而全套全局 + 多仓同步请使用本目录的 **`SYNC_PROMPT.md`** 或 **`sync-antigravity.sh`**。
+> 🛡️ 防误扫设计：`antigravity/projects/` 内的模板统一使用 `AGENTS.template.md` 与 `rules/`（而不是字面 `AGENTS.md` 或 `.agents/rules/`），避免 `skills/` 检出在仓库内时被 Antigravity 误扫为常驻规则；配合 `.antigravityignore` 隔离 `wt-*/`、`skills/`、`.claude/` 与 `.cursor/`，确保工作区远低于 20K rules token 预算。
 
 ---
 

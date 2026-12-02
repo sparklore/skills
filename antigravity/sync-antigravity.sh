@@ -251,13 +251,13 @@ if [ -n "$WORKSPACE_ROOT" ]; then
   log "=== Syncing Sparklore workspace ($WORKSPACE_ROOT) ==="
 
   if want_project "workspace"; then
-    copy_file "$AG_PROJECTS/sparklore-workspace/AGENTS.md" "$WORKSPACE_ROOT/AGENTS.md"
-    copy_file "$AG_PROJECTS/sparklore-workspace/CLAUDE.md" "$WORKSPACE_ROOT/CLAUDE.md"
+    copy_file "$AG_PROJECTS/sparklore-workspace/AGENTS.template.md" "$WORKSPACE_ROOT/AGENTS.md"
+    copy_file "$AG_PROJECTS/sparklore-workspace/CLAUDE.template.md" "$WORKSPACE_ROOT/CLAUDE.md"
     copy_file "$AG_PROJECTS/sparklore-workspace/.antigravityignore" "$WORKSPACE_ROOT/.antigravityignore"
-    copy_file "$AG_PROJECTS/sparklore-workspace/.agents/product-marketing.md" "$WORKSPACE_ROOT/.agents/product-marketing.md"
-    copy_file "$AG_PROJECTS/sparklore-workspace/.agents/rules/workspace-guideline.md" "$WORKSPACE_ROOT/.agents/rules/workspace-guideline.md"
-    copy_file "$AG_PROJECTS/sparklore-workspace/.agents/workflows/multi_repo_sync_and_health.py" "$WORKSPACE_ROOT/.agents/workflows/multi_repo_sync_and_health.py"
-    sync_dir "$AG_PROJECTS/sparklore-workspace/.agents/plugins/sparklore-engineering" "$WORKSPACE_ROOT/.agents/plugins/sparklore-engineering"
+    copy_file "$AG_PROJECTS/sparklore-workspace/product-marketing.md" "$WORKSPACE_ROOT/.agents/product-marketing.md"
+    copy_file "$AG_PROJECTS/sparklore-workspace/rules/workspace-guideline.md" "$WORKSPACE_ROOT/.agents/rules/workspace-guideline.md"
+    copy_file "$AG_PROJECTS/sparklore-workspace/workflows/multi_repo_sync_and_health.py" "$WORKSPACE_ROOT/.agents/workflows/multi_repo_sync_and_health.py"
+    sync_dir "$AG_PROJECTS/sparklore-workspace/plugins/sparklore-engineering" "$WORKSPACE_ROOT/.agents/plugins/sparklore-engineering"
   fi
 
   if want_project "forge" && [ -d "$WORKSPACE_ROOT/sparklore-forge" ]; then
@@ -268,7 +268,7 @@ if [ -n "$WORKSPACE_ROOT" ]; then
       "$SKILLS_ROOT/install-local.sh" --project-root="$FORGE_DIR"
     fi
     copy_file "$AG_PROJECTS/sparklore-forge/.antigravityignore" "$FORGE_DIR/.antigravityignore"
-    sync_dir "$AG_PROJECTS/sparklore-workspace/.agents/plugins/sparklore-engineering" "$FORGE_DIR/.agents/plugins/sparklore-engineering"
+    sync_dir "$AG_PROJECTS/sparklore-workspace/plugins/sparklore-engineering" "$FORGE_DIR/.agents/plugins/sparklore-engineering"
     ensure_git_exclude "$FORGE_DIR" ".antigravityignore" ".agents/plugins/"
   fi
 
@@ -280,30 +280,30 @@ if [ -n "$WORKSPACE_ROOT" ]; then
       "$SKILLS_ROOT/install-local.sh" --project-root="$CLIENTS_DIR"
     fi
     copy_file "$AG_PROJECTS/sparklore-clients/.antigravityignore" "$CLIENTS_DIR/.antigravityignore"
-    sync_dir "$AG_PROJECTS/sparklore-workspace/.agents/plugins/sparklore-engineering" "$CLIENTS_DIR/.agents/plugins/sparklore-engineering"
+    sync_dir "$AG_PROJECTS/sparklore-workspace/plugins/sparklore-engineering" "$CLIENTS_DIR/.agents/plugins/sparklore-engineering"
     ensure_git_exclude "$CLIENTS_DIR" ".antigravityignore" ".agents/plugins/"
   fi
 
   if want_project "world-studio" && [ -d "$WORKSPACE_ROOT/world-studio" ]; then
     WS_STUDIO="$WORKSPACE_ROOT/world-studio"
     copy_file "$AG_PROJECTS/world-studio/.antigravityignore" "$WS_STUDIO/.antigravityignore"
-    sync_dir "$AG_PROJECTS/world-studio/.agents/rules" "$WS_STUDIO/.agents/rules"
-    copy_file "$AG_PROJECTS/world-studio/.agents/workflows/lookdev_qc_gate.py" "$WS_STUDIO/.agents/workflows/lookdev_qc_gate.py"
+    sync_dir "$AG_PROJECTS/world-studio/rules" "$WS_STUDIO/.agents/rules"
+    copy_file "$AG_PROJECTS/world-studio/workflows/lookdev_qc_gate.py" "$WS_STUDIO/.agents/workflows/lookdev_qc_gate.py"
     ensure_git_exclude "$WS_STUDIO" ".antigravityignore" ".agents/workflows/" ".agents/plugins/" ".agents/rules/"
   fi
 
   if want_project "atelier" && [ -d "$WORKSPACE_ROOT/wt-atelier-commerce" ]; then
-    copy_file "$AG_PROJECTS/wt-atelier-commerce/.agents/rules/atelier-design-guardrails.md" "$WORKSPACE_ROOT/wt-atelier-commerce/.agents/rules/atelier-design-guardrails.md"
+    copy_file "$AG_PROJECTS/wt-atelier-commerce/rules/atelier-design-guardrails.md" "$WORKSPACE_ROOT/wt-atelier-commerce/.agents/rules/atelier-design-guardrails.md"
   fi
 fi
 
 # 4. Lab/dao pack
 if [ -n "$DAO_ROOT" ] && want_project "dao"; then
   log "=== Syncing Lab/dao ($DAO_ROOT) ==="
-  copy_file "$AG_PROJECTS/lab-dao/AGENTS.md" "$DAO_ROOT/AGENTS.md"
+  copy_file "$AG_PROJECTS/lab-dao/AGENTS.template.md" "$DAO_ROOT/AGENTS.md"
   copy_file "$AG_PROJECTS/lab-dao/.antigravityignore" "$DAO_ROOT/.antigravityignore"
-  sync_dir "$AG_PROJECTS/lab-dao/.agents/rules" "$DAO_ROOT/.agents/rules"
-  sync_dir "$AG_PROJECTS/lab-dao/.agents/plugins/hyperframes-video-studio" "$DAO_ROOT/.agents/plugins/hyperframes-video-studio"
+  sync_dir "$AG_PROJECTS/lab-dao/rules" "$DAO_ROOT/.agents/rules"
+  sync_dir "$AG_PROJECTS/lab-dao/plugins/hyperframes-video-studio" "$DAO_ROOT/.agents/plugins/hyperframes-video-studio"
   ensure_git_exclude "$DAO_ROOT" ".antigravityignore" ".agents/rules/" ".agents/plugins/"
 fi
 

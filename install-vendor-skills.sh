@@ -44,7 +44,8 @@ ${PROJECT_ROOT}/.agents/skills
 
 sync_tree() {
   mkdir -p "$2"
-  rsync -a --delete --exclude '.DS_Store' --exclude '.git/' "$1/" "$2/"
+  # Exclude upstream skill contributor AGENTS.md (e.g., humanizer/AGENTS.md) so Antigravity never loads it as an always_on rule.
+  rsync -a --delete --exclude '.DS_Store' --exclude '.git/' --exclude 'AGENTS.md' "$1/" "$2/"
 }
 
 localize_blender() {

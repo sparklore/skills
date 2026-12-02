@@ -37,3 +37,8 @@ coverage/
 *.min.js
 *.map
 .DS_Store
+
+# Exclude nested skills checkout and other-IDE mirrors from Antigravity rule/skill scanning
+skills/
+.claude/
+.cursor/

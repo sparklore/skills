@@ -21,3 +21,14 @@ graphify-out/
 *.log
 coverage/
 output/
+
+# Isolate parallel worktrees, separate projects, and non-Antigravity rule mirrors from the parent workspace scan
+# (Opening any worktree or world-studio directly as its own workspace still loads its own rules normally.)
+wt-*/
+world-studio/
+sparklore/
+game-lab/
+sparklore-clients-bearberry/
+sparklore-clients-gazebo-poc/
+.claude/
+.cursor/

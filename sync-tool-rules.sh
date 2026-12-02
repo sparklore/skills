@@ -296,6 +296,11 @@ def main() -> int:
                     if p.name == "README.md":
                         continue
                     shutil.copy2(p, dest / p.name)
+                for obsolete in ("worktree.md", "engineering-guardrails.md"):
+                    old_p = dest / obsolete
+                    if old_p.exists():
+                        old_p.unlink()
+                        print(f"removed obsolete {old_p}")
             print(f"installed {label} -> {dest}")
 
         gh_dir = project_root / ".github"
