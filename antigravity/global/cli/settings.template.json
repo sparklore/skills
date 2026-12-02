@@ -1,0 +1,51 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/settings.json",
+  "altScreenMode": "always",
+  "colorScheme": "tokyo night",
+  "enableTerminalSandbox": true,
+  "notifications": true,
+  "permissions": {
+    "allow": [
+      "command(git status)",
+      "command(git diff)",
+      "command(git log)",
+      "command(git fetch)",
+      "command(go test)",
+      "command(go build)",
+      "command(npm test)",
+      "command(node --test)",
+      "command(make test)",
+      "command(make check)",
+      "command(make check-docs)"
+    ],
+    "deny": [
+      "command(rm -rf /)",
+      "command(sudo)",
+      "write_file(.env)",
+      "write_file(.git/)",
+      "write_file(__HOME__/.ssh)"
+    ],
+    "ask": [
+      "command(git push --force)",
+      "command(git reset --hard)"
+    ]
+  },
+  "pickerGrouping": "grouped",
+  "showFeedbackSurvey": false,
+  "showTips": false,
+  "statusLine": {
+    "type": "command",
+    "command": "~/.gemini/antigravity-cli/statusline.sh",
+    "enabled": true
+  },
+  "title": {
+    "type": "command",
+    "command": "~/.gemini/antigravity-cli/title.sh",
+    "enabled": true
+  },
+  "toolPermission": "proceed-in-sandbox",
+  "trustedWorkspaces": [
+    "__PROJECTS_ROOT__",
+    "__SPARKLORE_WORKSPACE__"
+  ]
+}

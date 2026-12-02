@@ -1,0 +1,11 @@
+{
+  "name": "spec-engineering-workflow",
+  "displayName": "Spec-Driven Engineering, Architecture & Code Quality",
+  "description": "Architecture ADRs & HTML/SVG diagrams, PRDs, code review & review-it/ship-it gates, code smell auditing, and Playwright webapp testing.",
+  "version": "1.0.0",
+  "suggestedPrompts": [
+    "Generate a dark-themed HTML/SVG system architecture diagram for this project",
+    "Review the changes on this branch against repo standards and spec",
+    "Create a PRD, technical SPEC, and implementation task graph for a new feature"
+  ]
+}

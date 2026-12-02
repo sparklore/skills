@@ -1,0 +1,23 @@
+# Antigravity workspace indexing exclusions (noise, builds, binary dumps, caches)
+node_modules/
+dist/
+build/
+bin/
+vendor/
+.venv/
+__pycache__/
+.gitnexus/
+.codegraph/
+graphify-out/
+*.db
+*.db-wal
+*.db-shm
+*.wav
+*.mp4
+*.mov
+*.exr
+*.blend1
+*.blend2
+*.log
+coverage/
+output/

@@ -1,0 +1,170 @@
+{
+  "version": 1,
+  "notes": [
+    "Keep ~/.gemini/config/rules/ always_on total under ~5 KB; project .agents/rules/ uses 3-tier triggers (always_on/glob/model_decision).",
+    "Do NOT install duplicate loose copies into ~/.agents/skills/ when a plugin already provides the same skill (prevents Antigravity skill context overflow).",
+    "Recommended Antigravity App model settings (Settings > Models > Orchestrator Settings): Planner = Gemini 4 Neon (High), Executor = Gemini 4 Hydrogen (High or Medium). Reserve XHigh/Carbon for debugging/evals."
+  ],
+  "bundled_plugins": [
+    {
+      "id": "spec-engineering-workflow",
+      "source_dir": "antigravity/global/plugins/spec-engineering-workflow",
+      "install_dir": "~/.gemini/config/plugins/spec-engineering-workflow",
+      "skills": [
+        "architecture",
+        "architecture-diagram",
+        "code-review",
+        "prd",
+        "review-it",
+        "ship-it",
+        "smell",
+        "webapp-testing"
+      ]
+    },
+    {
+      "id": "writing-and-agent-ops",
+      "source_dir": "antigravity/global/plugins/writing-and-agent-ops",
+      "install_dir": "~/.gemini/config/plugins/writing-and-agent-ops",
+      "skills": [
+        "agy-delegate",
+        "copywriting",
+        "find-skills",
+        "humanizer"
+      ],
+      "note": "In Sparklore repos, project-local vendor/ copywriting & humanizer take precedence."
+    }
+  ],
+  "official_and_marketplace_plugins": [
+    {
+      "id": "gemini-api",
+      "repository": "https://github.com/google-gemini/gemini-skills",
+      "recommended": true
+    },
+    {
+      "id": "google-cloud-developer",
+      "repository": "https://github.com/google/skills",
+      "recommended": true
+    },
+    {
+      "id": "demolab",
+      "repository": "https://github.com/google-gemini/demolab",
+      "recommended": true
+    },
+    {
+      "id": "modern-web-guidance-plugin",
+      "repository": "https://github.com/GoogleChrome/modern-web-guidance",
+      "recommended": true
+    },
+    {
+      "id": "egm",
+      "repository": "https://github.com/google/elephant-goldfish-model",
+      "recommended": true
+    },
+    {
+      "id": "auth0",
+      "repository": "https://github.com/auth0/agent-skills",
+      "recommended": "optional (if working on Auth0 tenants/login)"
+    },
+    {
+      "id": "stripe",
+      "repository": "https://github.com/stripe/ai",
+      "recommended": "optional (if working on Stripe billing)"
+    },
+    {
+      "id": "gdrive",
+      "marketplace": "Google Workspace",
+      "recommended": "optional"
+    },
+    {
+      "id": "gdocs",
+      "marketplace": "Google Workspace",
+      "recommended": "optional"
+    },
+    {
+      "id": "gsheets",
+      "marketplace": "Google Workspace",
+      "recommended": "optional"
+    },
+    {
+      "id": "gcalendar",
+      "marketplace": "Google Workspace",
+      "recommended": "optional"
+    }
+  ],
+  "avoid_or_keep_disabled": [
+    {
+      "id": "google-developer-knowledge",
+      "reason": "Duplicates google-cloud-developer (retrieving-developer-knowledge)."
+    },
+    {
+      "id": "cloudflare",
+      "reason": "Bundles 22+ skills globally; enable only if actively working on Cloudflare Workers."
+    }
+  ],
+  "upstream_skills_for_ui_and_brand": [
+    {
+      "name": "stitch-skills",
+      "source": "google-labs-code/stitch-skills",
+      "skills": [
+        "design-md",
+        "enhance-prompt",
+        "stitch-loop",
+        "stitch::generate-design"
+      ],
+      "install_hint": "npx skills add google-labs-code/stitch-skills"
+    },
+    {
+      "name": "logo-design",
+      "source": "kaankiziltug/logo-design-skill",
+      "skills": [
+        "logo-design"
+      ],
+      "install_hint": "npx skills add kaankiziltug/logo-design-skill"
+    },
+    {
+      "name": "design-taste-frontend",
+      "source": "leonxlnx/taste-skill",
+      "skills": [
+        "design-taste-frontend"
+      ],
+      "install_hint": "npx skills add leonxlnx/taste-skill"
+    },
+    {
+      "name": "impeccable",
+      "source": "pbakaus/impeccable",
+      "skills": [
+        "impeccable"
+      ],
+      "install_hint": "npx skills add pbakaus/impeccable (already synced inside Sparklore project vendor/)"
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "skills": [
+        "ui-ux-pro-max"
+      ],
+      "install_hint": "npx skills add nextlevelbuilder/ui-ux-pro-max-skill"
+    },
+    {
+      "name": "emil-design-and-motion",
+      "source": "emilkowalski/skills",
+      "skills": [
+        "animate",
+        "animation-performance",
+        "apple-design",
+        "choreograph",
+        "emil-design-eng",
+        "mobile-native"
+      ],
+      "install_hint": "npx skills add emilkowalski/skills"
+    },
+    {
+      "name": "frontend-design",
+      "source": "anthropics/skills",
+      "skills": [
+        "frontend-design"
+      ],
+      "install_hint": "npx skills add anthropics/skills --skill frontend-design"
+    }
+  ]
+}

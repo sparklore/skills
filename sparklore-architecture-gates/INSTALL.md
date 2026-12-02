@@ -22,15 +22,16 @@
   --project-root=/path/to/repo \
   --rules=audit-evidence,data-driven,no-silent-orchestration,no-zombie-dual-track \
   --skills=sparklore-architecture-gates,architecture-compliance-audit,intent-compile,session-charter,acceptance-gate \
-  --targets=cursor-rules,claude-rules,cursor-skills,agents-skills
+  --targets=cursor-rules,claude-rules,agents-rules,cursor-skills,agents-skills
 ```
 
-`--install-local` 按勾选写入（**只写 `--project-root`，默认 = `skills/` 的父目录**；**永不写** `~/.claude` / `~/.cursor`）：
+`--install-local` 按勾选写入（**只写 `--project-root`，默认 = `skills/` 的父目录**；**永不写** `~/.claude` / `~/.cursor` / `~/.gemini`）：
 
 | 目标 id | 路径 |
 |---|---|
 | `cursor-rules` | `<project>/.cursor/rules/{name}.mdc` |
 | `claude-rules` | `<project>/.claude/rules/{name}.md` |
+| `agents-rules` | `<project>/.agents/rules/{name}.md`（带三档 `trigger:` frontmatter） |
 | `cursor-skills` | `<project>/.cursor/skills/<skill>/` **与** `<project>/.claude/skills/<skill>/` |
 | `agents-skills` | `<project>/.agents/skills/<skill>/` |
 
@@ -49,7 +50,7 @@
 | **Cursor** | `.cursor/rules/*.mdc` + `alwaysApply` | `<project>/.cursor/{rules,skills}` |
 | **Claude Code / Desktop 的 Code 会话** | 项目 rules + skills；有 `CLAUDE.md` 时读它，否则读 `AGENTS.md` | `<project>/.claude/{rules,skills}` |
 | **Codex / 读 AGENTS.md** | 入口文档 | 宿主仓 `AGENTS.md` §3/§5 |
-| **Antigravity** | `.agents/rules/*.md` 必须带 `trigger:`；技能在 `.agents/skills/` | `<project>/.agents/{rules,skills}`。不写 `~/.gemini` |
+| **Antigravity** | `.agents/rules/*.md` 必须带三档 `trigger:`（`always_on`/`glob`/`model_decision`）；技能在 `.agents/skills/` | `<project>/.agents/{rules,skills}`；全仓与全局配置同步见 `../../antigravity/` |
 | **其他（Windsurf / Continue / …）** | 项目 rules 或 system prompt | 拷 `rules/*.md` 或指向本 skill |
 
 `cursor-skills` 目标会同时写入 `.cursor/skills` **与** `.claude/skills`，避免 Claude 用户打开同仓时缺 skill。

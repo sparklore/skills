@@ -1,0 +1,25 @@
+# Standard build outputs, virtual environments, and logs
+node_modules/
+.next/
+dist/
+# Ignore build outputs while keeping committed sparklore-clients/build/config.yml accessible
+**/build/*
+!**/build/config.yml
+out/
+.venv/
+venv/
+target/
+*.log
+
+# Repo-specific heavy build, cache, and runtime directories (Hardhat / Go / nested tools)
+/artifacts/
+/cache/
+/deployments/
+/data/
+bin/
+.build/
+.qa/
+**/.ai/artifacts/
+.gitnexus/
+ud-nats/
+__pycache__/

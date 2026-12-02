@@ -1,0 +1,11 @@
+{
+  "name": "hyperframes-video-studio",
+  "displayName": "HyperFrames Video Production Suite",
+  "description": "HyperFrames HTML-to-video creation, documentary explainer trilogies, faceless explainers, audio mixing, keyframes, and CLI rendering.",
+  "version": "1.0.0",
+  "suggestedPrompts": [
+    "Create a product launch promo video from this URL using HyperFrames",
+    "Add kinetic graphic overlays and captions to this talking-head video",
+    "Build a short beat-synced motion graphic composition"
+  ]
+}

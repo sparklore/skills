@@ -7,10 +7,11 @@
 | 角色 | 路径 |
 |---|---|
 | **远程备份 / 编辑入口（SSoT）** | 本目录 `skills/`（推到 `sparklore/skills`） |
-| **活镜像（Agent 实际读）** | `<project>/.cursor/{rules,skills}` · `<project>/.claude/{rules,skills}` · `<project>/.agents/{rules,skills}` |
+| **活镜像（Agent 实际读）** | `<project>/.cursor/{rules,skills}` · `<project>/.claude/{rules,skills}` · `<project>/.agents/{rules,skills}` · `<project>/.github/copilot-instructions.md` |
 
 **统一策略：** 同一仓库里三处技能树应一致。forge 和 clients 各自有一份，不共用一份镜像。
-**禁止**写入 `~/.claude` / `~/.cursor` / `~/.gemini`。要改技能先改本仓，再手动拷进两个仓。
+**禁止** `install-local.sh` 写入 `~/.claude` / `~/.cursor` / `~/.gemini`。要改技能先改本仓，再同步到各仓。
+> **Antigravity 团队全套同步（全局规则 + CLI statusline/title/settings + 各项目 `.agents/` 包 + 一键 Sync Prompt）：** 见 [`antigravity/`](antigravity/README.md)（[`SYNC_PROMPT.md`](antigravity/SYNC_PROMPT.md) · [`sync-antigravity.sh`](antigravity/sync-antigravity.sh)）。
 
 **Agent 改 skill 时：** 改完 SSoT 后，把同一份拷进 forge 和 clients 的三处 `skills/`。
 
@@ -21,8 +22,9 @@
 | [`sparklore-architecture-gates/`](sparklore-architecture-gates/) | **四闸正文 SSoT**；含 `evals/` |
 | [`claude/rules/`](claude/rules/) | 非闸共享规则 SSoT（**英文执行正文**）+ 四闸生成镜像；Claude 专用 `worktree.md`；[`zh/`](claude/rules/zh/) 中文参考（不装活镜像；触发词仍含中文） |
 | [`sparklore-architecture-gates/rules/`](sparklore-architecture-gates/rules/) | **四闸英文 SSoT**；中文参考在 `claude/rules/zh/` |
-| [`cursor/rules/`](cursor/rules/) | **生成物**（勿手改） |
-| [`overlays/`](overlays/) | 工具专用正文（现仅 `graphify.md`） |
+| [`cursor/rules/`](cursor/rules/) · [`agents/rules/`](agents/rules/) · [`copilot/`](copilot/) | **生成物**（勿手改；`agents/rules/` 用三档 `trigger:` 控制 20K token 预算） |
+| [`overlays/`](overlays/) | 工具专用正文（现仅 `graphify.md`，生成到 Cursor + Antigravity） |
+| [`antigravity/`](antigravity/) | **Antigravity 团队同步包**（全局规则/CLI/轻量插件 + `workspace`/`world-studio`/`dao`/`atelier` 项目包 + `SYNC_PROMPT.md` + `sync-antigravity.sh`） |
 | [`architecture-compliance-audit/`](architecture-compliance-audit/) | 只读合规审计（按需）；含 `evals/` |
 | [`intent-compile/`](intent-compile/) · [`session-charter/`](session-charter/) · [`acceptance-gate/`](acceptance-gate/) | 会话流程 skills；含 `evals/` |
 | [`design-first-feature/`](design-first-feature/) · [`quality-guardrails/`](quality-guardrails/) · [`code-review-audit/`](code-review-audit/) · [`simplify-codebase/`](simplify-codebase/) | 设计/质量/审查/简化；含 `evals/` |
@@ -140,8 +142,8 @@ node ~/.claude/skills/blender-modeling/scripts/blender-rt.mjs viewport doctor
 
 两个仓各拷一份。clients 的规则集合不含 `db-change`。
 
-1. **四闸**改 `sparklore-architecture-gates/rules/*.md`，其它共享规则改 `claude/rules/*.md`（纯 Markdown，无 Cursor frontmatter）。`graphify` 只在 `overlays/graphify.md`，只进 Cursor。
-2. 英文正文拷到 `<仓>/.claude/rules/`。Cursor 用 `cursor/rules/*.mdc`（要重新生成时才跑 `./sync-tool-rules.sh`，不跑 `--install-local`）。
-3. Antigravity 用同一正文，文件放在 `<仓>/.agents/rules/`，开头必须是 `trigger: always_on`。缺这个字段会被静默丢掉。
+1. **四闸与 SSE 铁律**改 `sparklore-architecture-gates/rules/*.md`，其它共享规则改 `claude/rules/*.md`（纯 Markdown，无 Cursor/Antigravity frontmatter）。`graphify` 在 `overlays/graphify.md`，自动生成到 Cursor 与 Antigravity。
+2. 英文正文同步到 `claude/rules/`（`<仓>/.claude/rules/`）、`cursor/rules/*.mdc` 与 **三档 `trigger:`** 的 `agents/rules/*.md`（由 `./sync-tool-rules.sh` 统一生成，勿全标 `always_on` 以免超过 Antigravity 20K token 上限）。
+3. 技能目录与生成规则可跑 `./install-local.sh --project-root=/path/to/repo` 写入项目活镜像；需要全套 Antigravity 全局+多仓配置请按 [`antigravity/SYNC_PROMPT.md`](antigravity/SYNC_PROMPT.md) 或 [`antigravity/sync-antigravity.sh`](antigravity/sync-antigravity.sh) 同步。
 4. 技能目录原样拷进 `<仓>/.cursor/skills/`、`.claude/skills/`、`.agents/skills/`。中文 `zh/` 不进活镜像。
 5. 提交并推 `skills` 远程，以及两个仓里刚拷进去的活镜像。
