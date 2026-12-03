@@ -1,0 +1,11 @@
+{
+  "name": "writing-and-agent-ops",
+  "displayName": "Copywriting, Memory Archiver & Agent Ops",
+  "description": "Marketing copywriting, AI-slop humanization, skill discovery (skills.sh), and asynchronous Antigravity CLI delegation (agy).",
+  "version": "1.0.0",
+  "suggestedPrompts": [
+    "Rewrite this landing page hero and CTA copy so it sounds sharp and human",
+    "Search skills.sh for a skill that helps with Playwright testing",
+    "Archive and compress our long roleplay session state using memory-archiver"
+  ]
+}

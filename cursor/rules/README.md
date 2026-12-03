@@ -4,4 +4,4 @@
 
 - `<project>/.cursor/rules`
 
-与 `<project>/.claude/rules` 条文一致。**不写**用户全局 `~/.cursor`。安装：`../../install-local.sh [--project-root=PATH]`。
+与 `<project>/.claude/rules`、`<project>/.agents/rules` 条文一致。**不写**用户全局 `~/.cursor`。安装：`../../install-local.sh [--project-root=PATH]`。

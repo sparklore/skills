@@ -2,8 +2,9 @@
 # 把远程 skills 仓（本目录为备份检出）同步到「当前项目根」下的活镜像：
 #   <project>/.claude/{rules,skills}
 #   <project>/.cursor/{rules,skills}
-#   <project>/.agents/skills
-# 永不写入 ~/.claude / ~/.cursor / ~/.gemini 等用户全局目录。
+#   <project>/.agents/{rules,skills}
+#   <project>/.github/copilot-instructions.md
+# 永不写入 ~/.claude / ~/.cursor / ~/.gemini 等用户全局目录（Antigravity 全局/全工作区同步见 antigravity/README.md）。
 #
 # Usage（在 skills/ 下，或由本地控制台调用）:
 #   ./install-local.sh
@@ -33,7 +34,7 @@ done
 
 echo "install-local project-root=$PROJECT_ROOT"
 
-# 1) 全量规则包（含非闸 + 四闸生成镜像）→ 仅 <project>/.claude/rules + <project>/.cursor/rules
+# 1) 全量规则包（含非闸 + 四闸生成镜像）→ <project>/.claude/rules + .cursor/rules + .agents/rules + .github/copilot-instructions.md
 "$ROOT/sync-tool-rules.sh" --install-local --project-root="$PROJECT_ROOT"
 
 # 1.5) 三方 vendor 包（仅项目内打散镜像；不写 ~/.gemini）

@@ -1,0 +1,11 @@
+{
+  "name": "sparklore-engineering",
+  "displayName": "Sparklore Engineering",
+  "version": "1.0.0",
+  "description": "Project-scoped Sparklore engineering skills: modern Go 1.26 and Swift 6 iOS craft.",
+  "suggestedPrompts": [
+    "Query Graphify and inspect the architecture before planning changes",
+    "Review this PR diff against repo hard gates and missing test checks",
+    "Modernize this Go package using Go 1.26 idioms and verify with tests"
+  ]
+}

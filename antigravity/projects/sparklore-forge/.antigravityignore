@@ -1,0 +1,45 @@
+# Standard build outputs, dependencies, and logs
+node_modules/
+.next/
+dist/
+build/
+out/
+.venv/
+venv/
+target/
+*.log
+
+# Compiled binaries, runtime artifacts, and local caches (sparklore-forge)
+bin/
+dev-logs/
+data/
+tmp/
+backups/
+vendor/
+.gitnexus/
+.codegraph/
+graphify-out/
+.agy-staff/
+.aionrs/
+coverage/
+coverage.*
+profile.cov
+*.coverprofile
+*.test
+*.out
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.db
+*.db-wal
+*.db-shm
+*.min.js
+*.map
+.DS_Store
+
+# Exclude nested SSoT skills checkout and other-IDE mirrors from Antigravity rule/skill scanning
+skills/
+.claude/
+.cursor/

@@ -28,6 +28,13 @@ Chinese reference (not installed): `skills/claude/rules/zh/no-zombie-dual-track.
 - Using “tests are green” to prove the old impl is still legitimate: tests must run a path **isomorphic to production** (e.g. `udboot.Open(":memory:")`)
 - Claiming 「已 purge」 / "purged" while keeping `CompileVisualGraph` / `wf.graph` / old APIs as default writable paths
 
+## App / Workspace SSoT Hard Gate
+
+- **Single `Bundle` SSoT:** App = Workspace = `Bundle` (`bundle/<id>`). `kind: "app"` exposes a workspace entry; `kind: "pack"` is a shared capability/theme/resource pack (0 profiles); composite sub-bundles link via `parent_bundle_id` (e.g., `ext-hq-app`, `ext-hq-seed` → `ext-hq`). `Profile.Collection` / `Theme.Collection` is a legacy layout grouping label owned by the parent `Bundle.WorkspaceName`, never an independent SSoT.
+- **No split Workspace vs Bundle CRUD or orphan workspaces:** Never maintain separate create/rename/export/uninstall tracks for "Workspaces" vs "Bundles". All create, rename, visibility, export, and uninstall flows MUST key off immutable `bundle_id`; bundle-less orphan workspaces are forbidden.
+- **Immutable `bundle_id` visibility & metadata:** Store visibility on `Bundle.Visibility` in `ud_sync` (synced to Forge PG via Bridge) keyed by `bundle_id`, not mutable display names in `ud_local`.
+- **Single atomic uninstall invariant:** Deleting a workspace or uninstalling a bundle MUST go through the single atomic uninstall path (`uninstallBundleAtomic` / `extension.Uninstall`), removing all coupled `ud_sync` keys (`profile/*`, `theme/*`, `widget/*`, `asset/*`, `app/*`, `bundle/<id>`, and transitive `parent_bundle_id` child bundles), all `ud_local` baselines/receipts (`shipped_bundle/*`, `privacy/bundle_spec/*`, `installed/*`, `pkg/receipt/*`), legacy `config/workspace_visibility`, and in-memory workflow caches (`InvalidateWorkflowCache`) so deleted workspaces can never resurrect via `reconcileObsoleteShippedEntities` or cloud sync.
+
 ## Definition of done for deletion-style changes
 
 1. **Production entry** has zero references (`cmd/*/main.go`, route tables, extension JSON)  

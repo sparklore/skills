@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Generate Cursor .mdc adapters from plain rules/*.md; optionally install project mirrors.
+# Generate Cursor .mdc & Antigravity .agents/rules/*.md adapters from plain rules/*.md; optionally install project mirrors.
 # Usage:
 #   ./sync-adapters.sh
 #   ./sync-adapters.sh --install-local
@@ -7,20 +7,21 @@
 #   ./sync-adapters.sh --install-local \
 #     --rules=data-driven,no-silent-orchestration,no-zombie-dual-track \
 #     --skills=sparklore-architecture-gates,architecture-compliance-audit,intent-compile,session-charter,acceptance-gate \
-#     --targets=cursor-rules,claude-rules,cursor-skills,agents-skills
+#     --targets=cursor-rules,claude-rules,agents-rules,cursor-skills,agents-skills
 # Omitted --rules/--skills/--targets mean "all". Explicit empty (--rules=) means none.
-# 永不写入 ~/.claude / ~/.cursor；只写 --project-root（默认 = skills 父目录）。
+# 永不写入 ~/.claude / ~/.cursor / ~/.gemini；只写 --project-root（默认 = skills 父目录）。
 # Compatible with macOS /bin/bash 3.2 (no namerefs).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 RULES="$ROOT/rules"
 OUT_CURSOR="$ROOT/adapters/cursor"
+OUT_AGENTS="$ROOT/adapters/agents"
 SKILLS_ROOT="$(cd "$ROOT/.." && pwd)"
 PROJECT_ROOT="$(cd "$SKILLS_ROOT/.." && pwd)"
 
 ALL_RULES="audit-evidence data-driven no-silent-orchestration no-zombie-dual-track"
-ALL_SKILLS="sparklore-architecture-gates architecture-compliance-audit intent-compile session-charter acceptance-gate design-first-feature quality-guardrails code-review-audit simplify-codebase sparklore-context ux-proof-workflow"
-ALL_TARGETS="cursor-rules claude-rules cursor-skills agents-skills"
+ALL_SKILLS="sparklore-architecture-gates architecture-compliance-audit intent-compile session-charter acceptance-gate design-first-feature quality-guardrails code-review-audit simplify-codebase sparklore-context ux-proof-workflow security-and-hardening accessibility-engineering source-driven-development performance-optimization debugging-and-error-recovery"
+ALL_TARGETS="cursor-rules claude-rules agents-rules cursor-skills agents-skills"
 
 DESC_audit_evidence='审计证据分级：每条发现标 G1 已确认 / G2 读过链 / G3 推断；G3 不得带预估或波次；差集不是结论'
 DESC_data_driven='数据驱动铁律：禁止业务硬编码、专用路由/capability、往冻结段加行；缺能力先改数据再加通用构件'
@@ -117,7 +118,7 @@ want_target() { in_list "$1" "$TARGETS_SEL"; }
 if [ "$INSTALL" -eq 1 ]; then
   ACTIONS=0
   if [ "$(count_words "$RULES_SEL")" -gt 0 ]; then
-    if want_target cursor-rules || want_target claude-rules; then ACTIONS=$((ACTIONS + 1)); else echo "skip rules: no rule target (cursor-rules / claude-rules) selected"; fi
+    if want_target cursor-rules || want_target claude-rules || want_target agents-rules; then ACTIONS=$((ACTIONS + 1)); else echo "skip rules: no rule target (cursor-rules / claude-rules / agents-rules) selected"; fi
   fi
   if [ "$(count_words "$SKILLS_SEL")" -gt 0 ]; then
     if want_target cursor-skills || want_target agents-skills; then ACTIONS=$((ACTIONS + 1)); else echo "skip skills: no skill target (cursor-skills / agents-skills) selected"; fi
@@ -128,7 +129,7 @@ if [ "$INSTALL" -eq 1 ]; then
   fi
 fi
 
-mkdir -p "$OUT_CURSOR"
+mkdir -p "$OUT_CURSOR" "$OUT_AGENTS"
 for name in $RULES_SEL; do
   src="$RULES/$name.md"
   [ -f "$src" ] || { echo "missing $src" >&2; exit 1; }
@@ -143,6 +144,35 @@ for name in $RULES_SEL; do
     cat "$src"
   } >"$OUT_CURSOR/$name.mdc"
   echo "wrote adapters/cursor/$name.mdc"
+
+  ag_trigger="model_decision"
+  ag_globs=""
+  case "$name" in
+    data-driven)
+      ag_trigger="glob"
+      ag_globs="*.go, *.js, *.ts, *.tsx, *.html, *.templ, *.json"
+      ;;
+    no-silent-orchestration)
+      ag_trigger="glob"
+      ag_globs="*.go, *.js, *.ts, *.tsx, *.html, *.templ"
+      ;;
+    no-zombie-dual-track)
+      ag_trigger="glob"
+      ag_globs="*.go, *.js, *.ts, *.tsx, *.html, *.templ, *.sql"
+      ;;
+  esac
+  {
+    printf '%s\n' '---'
+    printf 'trigger: %s\n' "$ag_trigger"
+    printf 'description: "%s"\n' "${desc//\"/\\\"}"
+    if [ -n "$ag_globs" ]; then
+      printf 'globs: "%s"\n' "$ag_globs"
+    fi
+    printf '%s\n' '---'
+    printf '\n'
+    cat "$src"
+  } >"$OUT_AGENTS/$name.md"
+  echo "wrote adapters/agents/$name.md"
 done
 
 if [ "$INSTALL" -ne 1 ]; then
@@ -152,6 +182,7 @@ fi
 # skills/ 只是远程仓备份；活镜像只写项目根，不写用户 home。
 CURSOR_RULES_PROJECT="$PROJECT_ROOT/.cursor/rules"
 CLAUDE_RULES_PROJECT="$PROJECT_ROOT/.claude/rules"
+AGENTS_RULES_PROJECT="$PROJECT_ROOT/.agents/rules"
 CURSOR_SKILLS_PROJECT="$PROJECT_ROOT/.cursor/skills"
 CLAUDE_SKILLS_PROJECT="$PROJECT_ROOT/.claude/skills"
 AGENTS_SKILLS_ROOT="$PROJECT_ROOT/.agents/skills"
@@ -166,7 +197,7 @@ copy_rule_mdc() {
   echo "installed Cursor .mdc: $dest_dir/$name.mdc"
 }
 
-if want_target cursor-rules || want_target claude-rules; then
+if want_target cursor-rules || want_target claude-rules || want_target agents-rules; then
   for name in $RULES_SEL; do
     if want_target cursor-rules; then
       copy_rule_mdc "$name" "$CURSOR_RULES_PROJECT"
@@ -175,6 +206,11 @@ if want_target cursor-rules || want_target claude-rules; then
       mkdir -p "$CLAUDE_RULES_PROJECT"
       cp "$RULES/$name.md" "$CLAUDE_RULES_PROJECT/$name.md"
       echo "installed Claude rules: $CLAUDE_RULES_PROJECT/$name.md"
+    fi
+    if want_target agents-rules; then
+      mkdir -p "$AGENTS_RULES_PROJECT"
+      cp "$OUT_AGENTS/$name.md" "$AGENTS_RULES_PROJECT/$name.md"
+      echo "installed Antigravity rules: $AGENTS_RULES_PROJECT/$name.md"
     fi
   done
 fi
@@ -187,6 +223,7 @@ copy_skill_tree() {
     rsync -a --delete \
       --exclude '.DS_Store' \
       --exclude '.git/' \
+      --exclude 'zh/' \
       "$src/" "$dest/"
   else
     cp "$src/SKILL.md" "$dest/"
