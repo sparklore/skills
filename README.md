@@ -31,6 +31,7 @@
 | [`sparklore-context/`](sparklore-context/) | **薄入口指针**（非 SSoT）：指向 AGENTS/docs/四闸 + graphify；含 `evals/` v2 |
 | [`security-and-hardening/`](security-and-hardening/) · [`accessibility-engineering/`](accessibility-engineering/) · [`source-driven-development/`](source-driven-development/) · [`performance-optimization/`](performance-optimization/) · [`debugging-and-error-recovery/`](debugging-and-error-recovery/) · [`deprecation-and-migration/`](deprecation-and-migration/) · [`doubt-driven-development/`](doubt-driven-development/) | 从 [`addyosmani/agent-skills`](https://github.com/addyosmani/agent-skills) `e997ac5` 取的 7 个按需 skill（MIT）。英文 `SKILL.md` 是执行正文；已有的 `zh/SKILL.md` 只留备份，不进活镜像。`deprecation-and-migration` 与 `doubt-driven-development` 还没有中文备份。与本仓铁律冲突时以本仓规则为准 |
 | [`event-storming/`](event-storming/) | 既有 skill（尚无 eval） |
+| [`egm/`](egm/) | EGM 使用说明（人读）。不是执行 skill |
 | [`vendor/`](vendor/) | **三方 plugin 包原样存放**（不改正文）；装法见下节 |
 
 改 skill 后跑契约闸：`python3 <skill>/scripts/validate_evals.py`（不调模型）。
