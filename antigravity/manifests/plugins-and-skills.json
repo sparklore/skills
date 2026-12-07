@@ -56,6 +56,13 @@
       "recommended": true
     },
     {
+      "id": "pstack",
+      "repository": "https://github.com/paul-0320/pstack-antigravity/tree/main/pstack",
+      "install_command": "agy plugin install https://github.com/paul-0320/pstack-antigravity/tree/main/pstack",
+      "recommended": true,
+      "note": "Engineering workflow plugin (/poteto-mode, /how, /why, /architect, /arena, /interrogate, /pstack-swarm). Run /setup-pstack once to pick models; if ~/.gemini/config/pstack-models.md is blocked by Antigravity, save model lines to ~/.gemini/config/plugins/pstack/rules/pstack-models.md and re-run /setup-pstack after plugin updates."
+    },
+    {
       "id": "egm",
       "repository": "https://github.com/google/elephant-goldfish-model",
       "recommended": true
