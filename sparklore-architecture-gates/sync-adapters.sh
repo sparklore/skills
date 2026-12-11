@@ -72,6 +72,17 @@ count_words() {
   fi
 }
 
+# 文件作用域的闸规则：Antigravity 的 globs 与 Claude Code 的 paths 取同一份模式。
+# 空串 = 全程常驻（Antigravity model_decision，Claude 无 paths frontmatter）。
+globs_for() {
+  case "$1" in
+    data-driven) echo "*.go, *.js, *.ts, *.tsx, *.html, *.templ, *.json" ;;
+    no-silent-orchestration) echo "*.go, *.js, *.ts, *.tsx, *.html, *.templ" ;;
+    no-zombie-dual-track) echo "*.go, *.js, *.ts, *.tsx, *.html, *.templ, *.sql" ;;
+    *) echo "" ;;
+  esac
+}
+
 for arg in "$@"; do
   case "$arg" in
     --install-local) INSTALL=1 ;;
@@ -145,22 +156,12 @@ for name in $RULES_SEL; do
   } >"$OUT_CURSOR/$name.mdc"
   echo "wrote adapters/cursor/$name.mdc"
 
-  ag_trigger="model_decision"
-  ag_globs=""
-  case "$name" in
-    data-driven)
-      ag_trigger="glob"
-      ag_globs="*.go, *.js, *.ts, *.tsx, *.html, *.templ, *.json"
-      ;;
-    no-silent-orchestration)
-      ag_trigger="glob"
-      ag_globs="*.go, *.js, *.ts, *.tsx, *.html, *.templ"
-      ;;
-    no-zombie-dual-track)
-      ag_trigger="glob"
-      ag_globs="*.go, *.js, *.ts, *.tsx, *.html, *.templ, *.sql"
-      ;;
-  esac
+  ag_globs="$(globs_for "$name")"
+  if [ -n "$ag_globs" ]; then
+    ag_trigger="glob"
+  else
+    ag_trigger="model_decision"
+  fi
   {
     printf '%s\n' '---'
     printf 'trigger: %s\n' "$ag_trigger"
@@ -204,7 +205,18 @@ if want_target cursor-rules || want_target claude-rules || want_target agents-ru
     fi
     if want_target claude-rules; then
       mkdir -p "$CLAUDE_RULES_PROJECT"
-      cp "$RULES/$name.md" "$CLAUDE_RULES_PROJECT/$name.md"
+      claude_globs="$(globs_for "$name")"
+      if [ -n "$claude_globs" ]; then
+        {
+          printf '%s\n' '---'
+          printf 'paths: ["%s"]\n' "$(echo "$claude_globs" | sed 's/, /", "/g')"
+          printf '%s\n' '---'
+          printf '\n'
+          cat "$RULES/$name.md"
+        } >"$CLAUDE_RULES_PROJECT/$name.md"
+      else
+        cp "$RULES/$name.md" "$CLAUDE_RULES_PROJECT/$name.md"
+      fi
       echo "installed Claude rules: $CLAUDE_RULES_PROJECT/$name.md"
     fi
     if want_target agents-rules; then

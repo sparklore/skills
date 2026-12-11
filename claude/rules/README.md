@@ -5,3 +5,4 @@
 - **`zh/`**：中文参考备份，**不**安装到活镜像；Agent 只读顶层英文 `.md`。
 - **`worktree.md`**：仅 Claude。
 - 活镜像只写「项目根」：`<project>/.claude/rules`（与 `.cursor/rules`、`.agents/rules` 一致）。**不写** `~/.claude` / `~/.cursor` / `~/.gemini`。安装：`../../install-local.sh [--project-root=PATH]`。
+- 活镜像里的 `paths:` frontmatter 由安装时生成（glob 取自 `AGENTS_TRIGGER`，裸模式按 basename 匹配）：带 `paths` 的规则只在碰到匹配文件时加载，不占会话启动常驻。本目录的 SSoT 仍是纯正文。

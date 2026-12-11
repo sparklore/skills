@@ -94,6 +94,7 @@ CLAUDE_README = """# Claude 规则包（远程仓备份里的源）
 - **`zh/`**：中文参考备份，**不**安装到活镜像；Agent 只读顶层英文 `.md`。
 - **`worktree.md`**：仅 Claude。
 - 活镜像只写「项目根」：`<project>/.claude/rules`（与 `.cursor/rules`、`.agents/rules` 一致）。**不写** `~/.claude` / `~/.cursor` / `~/.gemini`。安装：`../../install-local.sh [--project-root=PATH]`。
+- 活镜像里的 `paths:` frontmatter 由安装时生成（glob 取自 `AGENTS_TRIGGER`，裸模式按 basename 匹配）：带 `paths` 的规则只在碰到匹配文件时加载，不占会话启动常驻。本目录的 SSoT 仍是纯正文。
 """
 
 CURSOR_README = """# Cursor 规则包（生成物）
@@ -139,6 +140,21 @@ def ag_rule(name: str, desc: str, body: str) -> str:
         lines.append(f'globs: "{globs}"')
     lines.append("---")
     return "\n".join(lines) + "\n\n" + body
+
+
+# Claude Code 只认 rule frontmatter 的 paths；无 paths 的规则每次会话启动全文常驻。
+# 这几条判的是「怎么说话 / 何时算做完」，与文件类型无关，给了 paths 反而在最需要时不在场。
+CLAUDE_ALWAYS = frozenset({"verify-before-claiming"})
+
+
+def claude_rule(name: str, body: str) -> str:
+    if body and not body.endswith("\n"):
+        body += "\n"
+    trigger, globs = AGENTS_TRIGGER.get(name, ("model_decision", None))
+    if trigger != "glob" or not globs or name in CLAUDE_ALWAYS:
+        return body
+    pats = ", ".join(f'"{g}"' for g in (s.strip() for s in globs.split(",")) if g)
+    return f"---\npaths: [{pats}]\n---\n\n{body}"
 
 
 def build_copilot_instructions(rule_names: list[str]) -> str:
@@ -286,7 +302,7 @@ def main() -> int:
                 for p in src_dir.glob("*.md"):
                     if p.name == "README.md":
                         continue
-                    shutil.copy2(p, dest / p.name)
+                    (dest / p.name).write_text(claude_rule(p.stem, body_of(p.read_text())))
             elif kind == "mdc":
                 for p in src_dir.glob("*.mdc"):
                     shutil.copy2(p, dest / p.name)
