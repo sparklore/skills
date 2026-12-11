@@ -29,6 +29,7 @@
 | [`intent-compile/`](intent-compile/) · [`session-charter/`](session-charter/) · [`acceptance-gate/`](acceptance-gate/) | 会话流程 skills；含 `evals/` |
 | [`design-first-feature/`](design-first-feature/) · [`quality-guardrails/`](quality-guardrails/) · [`code-review-audit/`](code-review-audit/) · [`simplify-codebase/`](simplify-codebase/) | 设计/质量/审查/简化；含 `evals/` |
 | [`sparklore-context/`](sparklore-context/) | **薄入口指针**（非 SSoT）：指向 AGENTS/docs/四闸 + graphify；含 `evals/` v2 |
+| [`release-prod/`](release-prod/) | **生产发版与上线 SOP**：`dev -> main` PR 门禁、`.forge-ref` 锁定、`deploy-prod` 成功后再打对齐 `vX.Y.Z` tag（联动 `sparklore-forge/scripts/ops/release-main.sh`） |
 | [`security-and-hardening/`](security-and-hardening/) · [`accessibility-engineering/`](accessibility-engineering/) · [`source-driven-development/`](source-driven-development/) · [`performance-optimization/`](performance-optimization/) · [`debugging-and-error-recovery/`](debugging-and-error-recovery/) · [`deprecation-and-migration/`](deprecation-and-migration/) · [`doubt-driven-development/`](doubt-driven-development/) | 从 [`addyosmani/agent-skills`](https://github.com/addyosmani/agent-skills) `e997ac5` 取的 7 个按需 skill（MIT）。英文 `SKILL.md` 是执行正文；已有的 `zh/SKILL.md` 只留备份，不进活镜像。`deprecation-and-migration` 与 `doubt-driven-development` 还没有中文备份。与本仓铁律冲突时以本仓规则为准 |
 | [`event-storming/`](event-storming/) | 既有 skill（尚无 eval） |
 | [`egm/`](egm/) | EGM 使用说明（人读）。不是执行 skill |
