@@ -10,7 +10,7 @@ description: |
 
 # Sparklore — 生产发版与上线 SOP（默认只认 `main` -> Auto-Tag）
 
-> **铁律**：正式发布默认只操作 `main`，不碰 `dev` 和 `dev-fix`；禁止在 `deploy-prod` 成功前给 `sparklore-forge` 或 `sparklore-clients` 打正式版本 `vX.Y.Z` tag；禁止 force-push `main`；禁止在 `.forge-ref` 尚未锁定目标 `sparklore-forge` `main` SHA 时发布 `sparklore-clients`；禁止让缺失 `PROD_READY_URLS` / `PROD_HEALTH_URL` 的发布静默通过（CI 已 fail-closed）。
+> **铁律**：正式发布默认只操作 `main`，不碰 `dev` 和 `dev-fix`；禁止在 `deploy-prod` 成功前给 `sparklore-forge` 或 `sparklore-clients` 打正式版本 `vX.Y.Z` tag；每次发布结束后两仓最新 `vX.Y.Z` tag 必须保持严格同号（单仓改动时通过未改动仓的 `sync-tag.yml` 秒级同步 git tag 与 GHCR SemVer 标签，不触发重建/重启）；禁止 force-push `main`；禁止在 `.forge-ref` 尚未锁定目标 `sparklore-forge` `main` SHA 时发布 `sparklore-clients`；禁止让缺失 `PROD_READY_URLS` / `PROD_HEALTH_URL` 的发布静默通过（CI 已 fail-closed）。
 
 ## 1. 一键脚本入口（优先使用）
 
@@ -61,8 +61,11 @@ description: |
      - `sparklore-clients` 的 `deploy-prod` 自动等待所锁 `.forge-ref` 在 `sparklore-forge` 上出现 `v*` tag 后再重启线上容器，通过后由 `tag-release` 追加 SemVer 标签并推送对齐的 `vX.Y.Z`。
    - 脚本并行 `gh run watch` 监控两仓；若 `forge` 失败会自动取消 `clients` 流水线防止半发布。
 
-5. **核验 Tag 与可选收尾**
-   - 执行 `git fetch origin --tags` 核验两仓均已存在指向目标 `main` 的 `v*` tag。
+5. **两仓 Tag 强同步与核验**
+   - 双仓均有改动（含 `forge` 改动自动触发 `clients/.forge-ref` 更新）：若此前因绕过脚本导致 `forge` tag 落后于 `clients`，脚本会先通过 `sparklore-forge` 的 `sync-tag.yml` 补齐旧版本号，再推两仓 `main`，确保双仓一起递增到同一新 `vX.Y.Z`。
+   - 仅单仓改动（例如只改了 `sparklore-clients`、`sparklore-forge` 无改动）：`clients` 完成 `deploy-prod` + `tag-release` 打出 `vX.Y.Z` 后，脚本自动触发 `sparklore-forge` 的 `.github/workflows/sync-tag.yml`（仅校验该提交已在 `main` 且已发布过 `v*` tag -> `docker buildx imagetools create` 秒级追加 `:X.Y.Z` / `:X.Y` -> 用 `GITHUB_TOKEN` 推送同号 git tag，不触发 `docker.yml` 重建或重启线上服务）。
+   - 无代码改动但检测到历史 tag 漂移时，运行 `release-main.sh` 也会自动补齐落后仓的同号 tag。
+   - 执行 `git fetch origin --tags` 强制断言两仓 `main` 目标提交与两仓最高 `vX.Y.Z` tag 完全一致。
    - 仅当显式传入 `--sync-dev` 时，才把可 fast-forward 的 `dev` / `dev-fix` 对齐到 `main` 并推送。
    - 退出时自动切回两仓原本所在的分支。
 
