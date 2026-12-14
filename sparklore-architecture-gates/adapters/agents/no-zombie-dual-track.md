@@ -1,7 +1,6 @@
 ---
-trigger: glob
+trigger: always_on
 description: "禁止僵尸代码与双轨：生产零调用却靠测试/迁移/开关续命；删旧不搬家；单真相源"
-globs: "*.go, *.js, *.ts, *.tsx, *.html, *.templ, *.sql"
 ---
 
 # No Zombie / Dual-Track

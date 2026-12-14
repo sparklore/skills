@@ -1,7 +1,6 @@
 ---
-trigger: glob
+trigger: always_on
 description: "Trace real runtime chain before planning; zero dropped swarm promises or fake shims; live runtime proof + Requirement Proof Table required before claiming done"
-globs: "*.go, *.js, *.ts, *.tsx, *.html, *.templ, *.py"
 ---
 
 # Verify Before Planning or Claiming Done (Plan-to-Live-Proof Gate)

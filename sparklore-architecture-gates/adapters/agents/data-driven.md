@@ -1,7 +1,6 @@
 ---
-trigger: glob
+trigger: always_on
 description: "数据驱动铁律：禁止业务硬编码、专用路由/capability、往冻结段加行；缺能力先改数据再加通用构件"
-globs: "*.go, *.js, *.ts, *.tsx, *.html, *.templ, *.json"
 ---
 
 # 数据驱动 / Data-driven (Zero Use-Case Hardcoding)

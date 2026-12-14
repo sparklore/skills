@@ -67,15 +67,17 @@ for _m in re.finditer(r"^DESC_(\w+)='(.*)'$", (ROOT / "sparklore-architecture-ga
     DESC[_m.group(1).replace("_", "-")] = _m.group(2)
 
 # Antigravity 3-tier activation policy (keeps aggregate always_on well under the 20,000-token cap):
-#   - always_on: Graphify codebase navigation (~1.6 KB)
-#   - glob: code/file-scoped gates and domain rules (0 tokens until matching files are touched)
+#   - always_on: Graphify navigation + the five architecture gates + verify-before-claiming (must be present while a plan is being discussed, before any file is touched)
+#   - glob: file-scoped domain rules (0 tokens until matching files are touched)
 #   - model_decision: task/process rules (progressive disclosure via description)
 AGENTS_TRIGGER = {
     "graphify": ("always_on", None),
-    "data-driven": ("glob", "*.go, *.js, *.ts, *.tsx, *.html, *.templ, *.json"),
-    "no-silent-orchestration": ("glob", "*.go, *.js, *.ts, *.tsx, *.html, *.templ"),
-    "no-zombie-dual-track": ("glob", "*.go, *.js, *.ts, *.tsx, *.html, *.templ, *.sql"),
-    "sse-app-like-ux": ("glob", "*.go, *.js, *.ts, *.tsx, *.html, *.templ"),
+    "audit-evidence": ("always_on", None),
+    "data-driven": ("always_on", None),
+    "no-silent-orchestration": ("always_on", None),
+    "no-zombie-dual-track": ("always_on", None),
+    "sse-app-like-ux": ("always_on", None),
+    "verify-before-claiming": ("always_on", None),
     "frontend": ("glob", "*.html, *.css, *.js, *.jsx, *.ts, *.tsx, *.templ"),
     "ui-designer": ("glob", "*.html, *.css, *.js, *.jsx, *.ts, *.tsx, *.templ"),
     "db-change": ("glob", "*sql*, *migrat*, *schema*"),
@@ -83,7 +85,6 @@ AGENTS_TRIGGER = {
     "orb-unified-interface": ("glob", "*orb*, *voice*, *companion*, *ext-quest*"),
     "system-settings-cloud-sync": ("glob", "*admin*, *setting*, *system_model*, *config*, *prefs*"),
     "sync-privacy-policy": ("glob", "*sync*, *privacy*, *redact*, *policy*, *ud_*, *volatile*"),
-    "verify-before-claiming": ("glob", "*.go, *.js, *.ts, *.tsx, *.html, *.templ, *.py"),
     "visible-entry": ("glob", "*server*, *handler*, *route*, *api*, *http*"),
 }
 
@@ -109,7 +110,7 @@ CURSOR_README = """# Cursor 规则包（生成物）
 AGENTS_README = """# Antigravity 规则包（生成物）
 
 本目录由 `../../sync-tool-rules.sh` 生成，禁止手改。活镜像只写项目根 `<project>/.agents/rules/*.md`（全局与跨仓套件见 `../../antigravity/`）。
-采用三档触发（`always_on` / `glob` / `model_decision`），确保常驻规则远低于 Antigravity 20,000-token 上限与单文件 24 KB 上限。
+采用三档触发（`always_on` / `glob` / `model_decision`）：`always_on` 给 `graphify`、`verify-before-claiming` 与五条架构闸（`data-driven` / `no-silent-orchestration` / `no-zombie-dual-track` / `sse-app-like-ux` / `audit-evidence`；两仓活镜像另保留常驻的 `worktree`），其余按 `glob` / `model_decision`；常驻规则须远低于 Antigravity 20,000-token 上限与单文件 24 KB 上限。
 安装：`../../install-local.sh [--project-root=PATH]`。
 """
 

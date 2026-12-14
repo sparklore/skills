@@ -72,8 +72,8 @@ count_words() {
   fi
 }
 
-# 文件作用域的闸规则：Antigravity 的 globs 与 Claude Code 的 paths 取同一份模式。
-# 空串 = 全程常驻（Antigravity model_decision，Claude 无 paths frontmatter）。
+# Claude Code 的 paths 模式（空串 = 无 paths frontmatter，全程常驻）。
+# Antigravity 的闸规则一律 always_on：聊方案、还没碰文件时就得在场。
 globs_for() {
   case "$1" in
     data-driven) echo "*.go, *.js, *.ts, *.tsx, *.html, *.templ, *.json" ;;
@@ -156,19 +156,10 @@ for name in $RULES_SEL; do
   } >"$OUT_CURSOR/$name.mdc"
   echo "wrote adapters/cursor/$name.mdc"
 
-  ag_globs="$(globs_for "$name")"
-  if [ -n "$ag_globs" ]; then
-    ag_trigger="glob"
-  else
-    ag_trigger="model_decision"
-  fi
   {
     printf '%s\n' '---'
-    printf 'trigger: %s\n' "$ag_trigger"
+    printf '%s\n' 'trigger: always_on'
     printf 'description: "%s"\n' "${desc//\"/\\\"}"
-    if [ -n "$ag_globs" ]; then
-      printf 'globs: "%s"\n' "$ag_globs"
-    fi
     printf '%s\n' '---'
     printf '\n'
     cat "$src"

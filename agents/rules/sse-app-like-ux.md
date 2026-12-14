@@ -1,7 +1,6 @@
 ---
-trigger: glob
+trigger: always_on
 description: "SSE 应用级无刷新体验：三层 SSE 响应式模型（record_delta / catalog_changed / hard_reload）；禁止常规 CRUD/目录变更/切换语言触发整页刷新或未托管导航"
-globs: "*.go, *.js, *.ts, *.tsx, *.html, *.templ"
 ---
 
 # SSE App-Like UX (No Unscoped Hard Reloads)

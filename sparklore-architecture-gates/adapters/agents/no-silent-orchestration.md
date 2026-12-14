@@ -1,7 +1,6 @@
 ---
-trigger: glob
+trigger: always_on
 description: "禁止在 Go/JS 里静默加编排、重试、兜底；动手前必须如实说明为什么、好处、为何不进 QuestFlow"
-globs: "*.go, *.js, *.ts, *.tsx, *.html, *.templ"
 ---
 
 # No Silent Orchestration
