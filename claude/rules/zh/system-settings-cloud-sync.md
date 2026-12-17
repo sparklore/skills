@@ -19,9 +19,10 @@
    - 本地引擎生命周期与硬件开关（`local-voice`、`local-embed`、`local-computer-use` 的自启动、无头模式、本地路由）；
    - 本地文件路径；
    - 设备身份标识（`device.id`）；
-   - 本地媒体录制文件。
+   - 本地媒体录制文件；
+   - 用户自有模型的 API Key（`user_llm_prefs` 里的 `api_key`；Desktop 存本机 `ud_local`，Web Server 存所在服务器的租户 `ud_local`）。
 2. 该豁免清单为**封闭清单**；清单之外的任何系统/Admin 设置均不得留作仅本机存储（除非获得明确架构豁免）。
-3. 任何豁免的本机设置都必须在 UI 中明确标注 `"This device only"`。
+3. 任何豁免的本机设置都必须在 UI 中明确标注存储位置：Desktop 标 `"This device only"`；Web Server 标明存在服务器上的准确文案（如 `"Stored on this server only"`）。
 
 ## 规则 3 — 禁止静默吞掉云同步失败
 

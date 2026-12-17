@@ -17,9 +17,10 @@ This rule is mandatory for every system-level or Admin configuration change acro
    - Local engine lifecycle and hardware toggles (`local-voice`, `local-embed`, `local-computer-use` auto-start, headless mode, and local routing);
    - Local file paths;
    - Device identity (`device.id`);
-   - Local media recordings.
+   - Local media recordings;
+   - A user's own model API keys (`api_key` in `user_llm_prefs`; Desktop stores them in this machine's `ud_local`, Web Server stores them in the tenant `ud_local` on that server).
 2. This exemption list is **closed**. Any other system/Admin setting MUST cloud-sync via Forge PG SSoT unless granted an explicit architecture exemption.
-3. Every exempted machine-local setting MUST be visibly labeled `"This device only"` in the UI.
+3. Every exempted machine-local setting MUST be visibly labeled in the UI: `"This device only"` on Desktop; on Web Server, a label that names the server as the storage location (e.g. `"Stored on this server only"`).
 
 ## Rule 3 — No Silent Cloud-Sync Failures
 
