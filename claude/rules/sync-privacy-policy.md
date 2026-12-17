@@ -32,6 +32,6 @@ Orb Agent chat threads (`orbthread/<scope>`) belong exclusively to `ud_sync` (vi
 
 ## Rule 5 — Silent Automatic Convergence in Auto-Sync Mode
 
-When `auto_sync_enabled` is `true` (`Engine.AutoResolve`), every sync divergence (`mergeV0`, `mergeNormal`, `mergeStale`, platform-seed provenance vs user edit/delete, concurrent multi-device JSON/keyed-array edits, `delete_vs_edit`, and warm conflict/`FirstConfirm` states) MUST converge automatically and quietly in `ud/sync` without blocking sync on `/sync/conflicts` or `FIRST_SYNC_CONFIRM`, while archiving pre-sync exports (`pre-sync-*.json`) and superseded local values (`ud_meta` `snapshot/…` -> `/sync/history`). Per-record-ID merge band-aids are strictly forbidden.
+When `auto_sync_enabled` is `true` (`Engine.AutoResolve`), every sync divergence (`mergeV0`, `mergeNormal`, `mergeStale`, platform-seed provenance vs user edit/delete, concurrent multi-device JSON/keyed-array edits, `delete_vs_edit`, and warm conflict/`FirstConfirm` states) MUST converge automatically and quietly in `ud/sync` without blocking sync on the sync panel's Conflicts view (`assets/sync-panel.js`, opened via `window.__openSyncPanel('conflicts')`, backed by `GET /api/sync/conflicts`) or `FIRST_SYNC_CONFIRM`, while archiving pre-sync exports (`pre-sync-*.json`) and superseded local values (`ud_meta` `snapshot/…` -> the sync panel's History view, `GET /api/sync/history`). Per-record-ID merge band-aids are strictly forbidden.
 
 Chinese reference (not installed): `zh/sync-privacy-policy.md`
