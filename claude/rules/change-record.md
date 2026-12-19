@@ -55,3 +55,7 @@ When the repo has `CHANGELOG.md`, append under `[未发布]` or `[Unreleased]`. 
 ```
 
 type: `feat` `fix` `docs` `style` `refactor` `perf` `chore` `test`. Summary ≈ 50 characters, no trailing period. Separate repos → separate messages. If mixed with unrelated uncommitted work, note which files to stage. Theme must match this round's CHANGELOG entry.
+
+The subject says what is different now for someone who reads the code or doc. Never describe the editing act or repeat the user's style feedback (anti-examples: 「精简说明」, 「改成大白话」, 「更正文档」). Example: 「列出撤销和结算时可能丢记录的写入」.
+
+Commit the same passage once, after its wording is settled. Do not stack commits that only rewrite it.
