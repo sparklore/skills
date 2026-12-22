@@ -57,8 +57,8 @@ description: |
    - 按顺序推送有变更的 `main`（先 `forge` 再 `clients`，确保 `.forge-ref` 指向的提交已在远端存在）。
    - 两仓 `main` 流水线并行运行：
      - `test-gate` 命中同 SHA 已通过的 PR `test` 时跳过重复单测；直推 `main` 时 `test` 与 `build` 并行跑，且 `deploy-prod` 强制依赖 `test` 和 `build` 全部成功。
-     - `sparklore-forge` 先执行 `deploy-prod`（`--wait --wait-timeout 90` + `PROD_READY_URLS` 探针），通过后由 `tag-release` 用 `docker buildx imagetools create` 秒级追加 `:X.Y.Z` / `:X.Y` 标签并推送 `vX.Y.Z`。
-     - `sparklore-clients` 的 `deploy-prod` 自动等待所锁 `.forge-ref` 在 `sparklore-forge` 上出现 `v*` tag 后再重启线上容器，通过后由 `tag-release` 追加 SemVer 标签并推送对齐的 `vX.Y.Z`。
+     - `sparklore-forge` 先执行 `deploy-prod`（部署前定好版本号并给镜像打 `:X.Y.Z`，线上按这个版本启动，不用 `:dev`；`PROD_READY_URLS` 探针），通过后由 `tag-release` 用 `docker buildx imagetools create` 把 `:X.Y` 指到这个版本并推送 `vX.Y.Z`。
+     - `sparklore-clients` 的 `deploy-prod` 自动等待所锁 `.forge-ref` 在 `sparklore-forge` 上出现 `v*` tag 后再重启线上容器，通过后由 `tag-release` 把 `:X.Y` 指到这个版本并推送对齐的 `vX.Y.Z`。
    - 脚本并行 `gh run watch` 监控两仓；若 `forge` 失败会自动取消 `clients` 流水线防止半发布。
 
 5. **两仓 Tag 强同步与核验**
@@ -76,7 +76,8 @@ description: |
 | 本地 `sparklore-forge` 跑 `go vet ./...` 在 `eval/coding-bench/` 报错 | `eval/coding-bench/` 未入 git 追踪，CI 干净检出不含该目录 | 本地用 `go vet $(go list ./... \| grep -v '/eval/coding-bench/')` |
 | `clients` 校验 `sparklore-forge HEAD does not match pinned FORGE_REF` | `.forge-ref` 未更新或 `forge` 目标 SHA 未先推送远端 | 使用 `release-main.sh` 自动先推 `forge` 再推 `clients` |
 | 报 `--pr requires --from-dev or --from <branch>` | 默认模式直接基于 `main` 发布，无法建 `main -> main` PR | 去掉 `--pr` 直接推 `main`，或加上 `--from-dev --pr` |
-| `deploy-prod` 失败或报 `PROD_READY_URLS`/`PROD_HEALTH_URL` 为空 | 探针变量未配置、容器未在 90s 内 `healthy` 或探针未返 200 | **不要打 tag**；用 `gh run view <id> --log-failed` 查日志；若改过 VM 脚本需确认生产主机部署脚本已同步 |
+| `deploy-prod` 失败或报 `PROD_READY_URLS`/`PROD_HEALTH_URL` 为空 | 探针变量未配置或探针未返 200 | **不要打 tag**；用 `gh run view <id> --log-failed` 查日志；若改过 VM 脚本需确认生产主机部署脚本已同步 |
+| 报 `is not running image version X.Y.Z` | VM 上还是旧部署脚本，没有接收版本号 | 按 `scripts/ops/env.prod.example` 在 `.env` 配好版本号、把 compose 的镜像标签改成取这个版本号，再在 VM 上跑 `preflight-prod-vm.sh --install-deploy-scripts` |
 
 ## 4. 交付汇报必填项
 
