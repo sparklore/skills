@@ -167,8 +167,8 @@
 
 - 导出必须经 `__exportApp` assets/shell.js。换成普通下载链接会被 `entryGate` internal/server/entry.go 拒绝，页面跳到 `USE_BRIDGE` 错误。
 - clients `55a7648` 及更早的版本，导出按钮是坏的。
-- 待核验：装回后卡片少了「User App」标签，版本从 v1.0.1 变成 v1.0.0，没确认是否有意。
-- 必须先 Verify 才能 Promote。
+- 再次编译或装回后，「User App」标签和版本号应保持；已公开的应用重新编译后仍公开，卸载后装回则默认私有。
+- 先勾「I tried the test edition…」再点 Verify，通过后才能 Promote。
 
 ## 多人房间
 
