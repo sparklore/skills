@@ -56,7 +56,7 @@ def compile(wb):
     expect(card).to_contain_text("plan-route")
     expect(card).to_contain_text("dryrun")
     wb.shot("compile-4-dry-run-asks")
-    status, apply = card.locator(".wb-run-status"), card.get_by_role("button", name="✓ Write and apply")
+    status, apply = card.locator(".wb-run-status"), card.get_by_role("button", name="✓ Finish dry-run")
     for _ in range(20):
         if apply.count() or status.inner_text().lower() == "failed":
             break

@@ -60,7 +60,7 @@
 | 改名 | 画布菜单里改名 | 名字更新 | `commitInlineRename` | 点过 |
 | 复制 | 画布菜单里复制 | 多一张内容相同的画布 | `duplicateCanvas` | 点过 |
 | 删除画布 | 画布菜单里删除并确认 | 画布消失；最后一张不让删 | `performDeleteCanvas` | 点过 |
-| 没存上的提示 | 保存失败时出现的横条：重试或丢弃 | 重试成功后横条消失 | `retryUnsaved`、`discardUnsaved` | 没测 |
+| 没存上的提示 | 保存失败时出现的横条：重试或丢弃 | 重试成功后横条消失 | `retryUnsaved`、`discardUnsaved` | 点过 |
 | 创作者/开发者视图 | 顶栏「Creator」「Developer」 | 开发者视图多出梳理、找风险、代码审查 | `setLensMode` | 点过 |
 
 **准备**：新实例。需要现成内容时用 `wb.new_canvas(标题, slug, sample=True)`。
@@ -111,15 +111,15 @@
 |---|---|---|---|---|
 | 编译并安装 | 「Compile and preview」 | 状态变成「Synthesized and mounted」，左侧是应用页面 | `openStudio`、`runWholeAppSynthesis` quest-bridge.js | 脚本（假模型） |
 | 打开应用 | 「Open the local app」 | 新标签页打开应用 | `#studioOpenAppLink` | 脚本 |
-| 重新编译 | 「Compile again」 | 重新生成，预览刷新 | `compileStudio` | 没测 |
-| 重做流程 | 「Redo the topology」 | 流程重新生成 | `#studioAiRecompileBtn` | 没测 |
-| 整站重设计 | 「Redesign the app」 | 页面和流程按新设计重做 | `studioRedesignBtn` quest-bridge.js | 没测 |
+| 重新编译 | 「Compile again」 | 重新生成，预览刷新 | `compileStudio` | 点过 |
+| 重做流程 | 「Redo the topology」 | 流程重新生成 | `#studioAiRecompileBtn` | 点过 |
+| 整站重设计 | 「Redesign the app」 | 页面和流程按新设计重做 | `studioRedesignBtn` quest-bridge.js | 点过 |
 | 重置测试数据 | 「Reset test data」 | 预览回到初始数据 | `#studioResetSeedBtn` | 没测 |
-| 安装或更新 | 「Install or update here」 | 本机应用更新 | `installStudio` | 没测 |
+| 安装或更新 | 「Install or update here」 | 本机应用更新 | `installStudio` | 点过 |
 | 指哪改哪 | 预览上方「Point to edit」，点一个区块 | 出现该区块的快捷修改条 | `setStudioInspectMode`、`renderQuickWidgetBar` | 没测 |
 | 流程编排 | 「Quest topology」页签 | 看到步骤；可切换视图、保存 | `renderStudioTopology` | 没测 |
 | 试运行 | 「Quest run debug」，勾 Dry-run，点「Trigger / interaction debug」 | 出现运行卡，标着 dryrun | `triggerStudioQuest` | 脚本 |
-| 回答和确认 | 运行卡里回复，最后「Write and apply」 | 走到 FINISHED | `renderStudioRuns` | 脚本 |
+| 回答和确认 | 运行卡里回复，最后「Write and apply」（勾了 Dry-run 时是「Finish dry-run」） | 走到 FINISHED | `renderStudioRuns` | 脚本 |
 | 停止、单步、重放 | 运行卡上的按钮 | 状态随之变化 | `studioQuestRunAction` | 没测 |
 | 看和改源码 | 「Blocks and tools」页签 | 保存后提示先建测试版，线上不变 | `saveCandidateFile` | 没测 |
 | 本机执行器状态 | 顶栏「Worker」 | 弹出各执行器是否就绪 | `refreshWorkersStatus` | 没测 |
@@ -134,7 +134,8 @@
 
 - 假模型用的是流程自带样例，应用固定叫 `u.field-ops`；slug 不同会对不上。
 - 所以编译出来的内容与便签无关。这项只证明流程、安装、页面走得通。
-- Dry-run 的输出以 `mock_` 开头，不写真实数据。
+- Dry-run 的输出以 `mock_` 开头，不写真实数据，也不会安装或改动应用。
+- 「Redesign the app」和「Reset test data」会清掉用户填的数据，都会先弹窗确认；取消则不变。
 - 编译会用到向量服务，`start.sh` 已指向假的。
 
 ## 发布、导入和诊断
@@ -146,10 +147,10 @@
 | 建测试版 | 「Build test edition」 | 左侧切到测试版，线上不变 | `renderStudioVersions` | 点过 |
 | 验证 | 「Versions, test swap, and sync」里点 Verify | 提示验证通过 | 同上 | 点过 |
 | 上线 | 验证后点 Promote | 版本号加一，旧版旁出现回滚按钮 | 同上 | 点过 |
-| 丢弃测试版 | 同一页签的丢弃按钮 | 测试版消失，线上不变 | 同上 | 没测 |
-| 回滚 | 旧版旁的回滚按钮 | 提示「Rolled back to …」，应用回到旧版 | `runRollbackVersion` | 没测 |
-| 发布为新应用 | 同一页签，填新名字和 slug | 多出一个独立应用 | 同上 | 没测 |
-| 从磁盘拉回 | 同一页签 | 提示已拉回，解锁的修改保留 | `runPullFromDisk` | 没测 |
+| 丢弃测试版 | 同一页签的丢弃按钮 | 测试版消失，线上不变 | 同上 | 点过 |
+| 回滚 | 旧版旁的回滚按钮 | 提示「Rolled back to …」，应用回到旧版 | `runRollbackVersion` | 点过 |
+| 发布为新应用 | 同一页签，填新名字和 slug | 多出一个独立应用 | 同上 | 点过 |
+| 从磁盘拉回 | 同一页签 | 提示已拉回，解锁的修改保留 | `runPullFromDisk` | 点过 |
 | 导入现有应用 | 「Import an app」选一个 | 应用变成便签和连线 | `openImportAppModal` | 点过 |
 | 补全语义 | 导入后「Fill in domain meaning」 | 便签说明被补上 | `triggerAiEnrichOnCanvas` | 没测 |
 | 锁定方式 | 导入的便签上切换锁定、允许修改 | 标记变化，保存后保持 | `openAnchorPopover`、`unlockAnchorMode` | 没测 |
