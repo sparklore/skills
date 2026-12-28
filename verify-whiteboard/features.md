@@ -3,7 +3,7 @@
 先按 [SKILL.md](SKILL.md) 起好实例，`doctor.sh` 报「可用」再操作。
 
 - **入口**：都是 `/?w=Foundry&p=foundry_storming`，白板在页面内的 iframe 里。首次打开要填名字（每个实例只一次），`wb.py` 会自动处理。按钮名照英文界面写。
-- **代码**：只写函数名或元素 id，用它搜索。没写文件名的在 `sparklore-clients/extensions/foundry-whiteboard/app.js`；`quest-bridge.js`、`dev-xray.js` 在同一目录；其他从 `sparklore-clients/` 算起。
+- **代码**：只写函数名或元素 id，用它搜索。没写文件名的，在 `sparklore-clients/extensions/foundry-whiteboard/` 目录里搜；`quest-bridge.js`、`dev-xray.js` 也在这个目录；其他从 `sparklore-clients/` 算起。
 - **状态**（2026-12-25，clients `6a62ac3` 加当天的 7 项修复）：
   - **脚本**：`checks.py` 里有，可直接重跑。
   - **点过**：在真实页面点通过一次，没有现成脚本。
