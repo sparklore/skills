@@ -112,7 +112,6 @@
 | 编译并安装 | 「Compile and preview」 | 状态变成「Synthesized and mounted」，左侧是应用页面 | `openStudio`、`runWholeAppSynthesis` quest-bridge.js | 脚本（假模型） |
 | 打开应用 | 「Open the local app」 | 新标签页打开应用 | `#studioOpenAppLink` | 脚本 |
 | 重新编译 | 「Compile again」 | 重新生成，预览刷新 | `compileStudio` | 点过 |
-| 重做流程 | 「Redo the topology」 | 流程重新生成 | `#studioAiRecompileBtn` | 点过 |
 | 整站重设计 | 「Redesign the app」 | 页面和流程按新设计重做 | `studioRedesignBtn` quest-bridge.js | 点过 |
 | 重置测试数据 | 「Reset test data」 | 预览回到初始数据 | `#studioResetSeedBtn` | 点过 |
 | 安装或更新 | 「Install or update here」 | 本机应用更新 | `installStudio` | 点过 |
